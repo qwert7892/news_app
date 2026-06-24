@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.urls import path
 from . import views
-
+from rest_framework.authtoken.views import obtain_auth_token
 
 handler404 = 'app.views.handler404_view'
 
@@ -18,4 +18,8 @@ urlpatterns = [
     path('news/<int:news_id>/edit', views.news_edit_view, name='edit_news'),
     path('news/<int:news_id>/delete', views.news_delete_view, name='delete_news'),
     path('profile', views.profile_view, name='profile'),
+    path('api/users/', views.UsersViewSet.as_view()),
+    path('api/news/', views.NewsViewSet.as_view()),
+    path('api/news/<int:pk>', views.NewsDetailView.as_view()),
+    path('api/token/', obtain_auth_token, name='api-token-auth'),
 ]
